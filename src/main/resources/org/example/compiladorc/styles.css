@@ -1,0 +1,418 @@
+/* ═══════════════════════════════════════════════════════════════
+   NovLang IDE — Hoja de estilos
+   Tema: Dark IDE (inspirado en VS Code / JetBrains)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Root pane ───────────────────────────────────────────────── */
+.root-pane {
+    -fx-background-color: #0D1117;
+}
+
+/* ── Barra de menú ───────────────────────────────────────────── */
+.menu-bar {
+    -fx-background-color: #161B22;
+    -fx-border-color: #30363D;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 2px 8px;
+}
+
+.menu-bar .menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: #E6EDF3;
+    -fx-padding: 4px 10px;
+}
+
+.menu-bar .menu:hover,
+.menu-bar .menu:showing {
+    -fx-background-color: #21262D;
+    -fx-background-radius: 4px;
+}
+
+.menu-bar .menu .label {
+    -fx-text-fill: #E6EDF3;
+    -fx-font-size: 13px;
+}
+
+.context-menu {
+    -fx-background-color: #161B22;
+    -fx-border-color: #30363D;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 12, 0, 0, 4);
+}
+
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-padding: 5px 16px;
+}
+
+.menu-item:hover {
+    -fx-background-color: #21262D;
+}
+
+.menu-item .label {
+    -fx-text-fill: #E6EDF3;
+    -fx-font-size: 13px;
+}
+
+/* ── Toolbar ─────────────────────────────────────────────────── */
+.toolbar {
+    -fx-background-color: #21262D;
+    -fx-border-color: #30363D;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.btn-toolbar {
+    -fx-background-color: #30363D;
+    -fx-text-fill: #E6EDF3;
+    -fx-font-size: 12px;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-padding: 4px 12px;
+    -fx-cursor: hand;
+}
+
+.btn-toolbar:hover {
+    -fx-background-color: #3C444D;
+}
+
+.btn-toolbar:pressed {
+    -fx-background-color: #58A6FF;
+    -fx-text-fill: #0D1117;
+}
+
+.btn-compilar {
+    -fx-background-color: #238636;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-padding: 4px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-compilar:hover {
+    -fx-background-color: #2EA043;
+}
+
+.btn-compilar:pressed {
+    -fx-background-color: #196127;
+}
+
+.badge-info {
+    -fx-background-color: #1D4ED8;
+    -fx-text-fill: #BFDBFE;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 10px;
+}
+
+.badge-error {
+    -fx-background-color: #7F1D1D;
+    -fx-text-fill: #FCA5A5;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 10px;
+}
+
+/* ── SplitPane ───────────────────────────────────────────────── */
+.main-split {
+    -fx-background-color: #0D1117;
+    -fx-box-border: transparent;
+}
+
+.right-split {
+    -fx-background-color: #0D1117;
+    -fx-box-border: transparent;
+}
+
+.split-pane-divider {
+    -fx-background-color: #30363D;
+    -fx-padding: 0 1px;
+}
+
+/* ── Paneles ─────────────────────────────────────────────────── */
+.panel-editor,
+.panel-tabla,
+.panel-errores {
+    -fx-background-color: #161B22;
+    -fx-border-color: #30363D;
+    -fx-border-width: 0 1px 0 0;
+    -fx-padding: 0;
+    -fx-spacing: 0;
+}
+
+.panel-title {
+    -fx-text-fill: #58A6FF;
+    -fx-font-size: 11px;
+    -fx-font-family: "JetBrains Mono", "Courier New", monospace;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 12px 6px 12px;
+    -fx-background-color: #1C2128;
+    -fx-border-color: #30363D;
+    -fx-border-width: 0 0 1px 0;
+    -fx-min-width: 0;
+    -fx-pref-width: 100000;
+}
+
+.panel-title-error {
+    -fx-text-fill: #E3B341;
+}
+
+/* ── Editor de código ────────────────────────────────────────── */
+/*
+ * El TextArea editorCodigo es la capa SUPERIOR del StackPane.
+ * Su fondo y texto son TRANSPARENTES para que el TextFlow de abajo
+ * (con los colores del lexer) sea visible.
+ *
+ * El color real del texto lo gestiona configurarEditorOverlay() en Java.
+ * Aquí dejamos los estilos base y el caret blanco.
+ */
+.editor-textarea {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-text-fill: transparent;                /* texto invisible → lo "ve" el TextFlow */
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
+    -fx-font-size: 14px;
+    -fx-highlight-fill: rgba(29, 78, 216, 0.45);
+    -fx-highlight-text-fill: transparent;
+    -fx-padding: 12px;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-prompt-text-fill: #4B5563;
+}
+
+/* Caret (cursor de escritura): blanco para que sea visible sobre fondo oscuro */
+.editor-textarea .caret {
+    -fx-stroke: white;
+    -fx-fill: white;
+}
+
+.editor-textarea .content {
+    -fx-background-color: transparent;
+}
+
+.editor-textarea:focused {
+    -fx-border-color: transparent;
+    -fx-effect: none;
+}
+
+/* Scrollbars del TextArea — siguen visibles para el usuario */
+.editor-textarea .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.editor-textarea .scroll-bar {
+    -fx-background-color: #0D1117;
+}
+
+.editor-textarea .scroll-bar .track {
+    -fx-background-color: #161B22;
+}
+
+.editor-textarea .scroll-bar .thumb {
+    -fx-background-color: #30363D;
+    -fx-background-radius: 3px;
+}
+
+.editor-textarea .scroll-bar .thumb:hover {
+    -fx-background-color: #4B5563;
+}
+
+/* ── ScrollPane del TextFlow de resaltado ────────────────────── */
+/*
+ * Este ScrollPane es la capa INFERIOR del StackPane.
+ * No tiene barras propias (las controla el TextArea de arriba).
+ */
+.scroll-resaltado {
+    -fx-background-color: #0D1117;
+    -fx-background: #0D1117;
+    -fx-border-color: transparent;
+}
+
+.scroll-resaltado .viewport {
+    -fx-background-color: #0D1117;
+}
+
+/* ── Tabla de símbolos ───────────────────────────────────────── */
+.tabla-simbolos {
+    -fx-background-color: #0D1117;
+    -fx-border-color: transparent;
+}
+
+.tabla-simbolos .column-header-background {
+    -fx-background-color: #1C2128;
+    -fx-border-color: #30363D;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.tabla-simbolos .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: #30363D;
+    -fx-border-width: 0 1px 0 0;
+    -fx-padding: 6px 10px;
+}
+
+.tabla-simbolos .column-header .label {
+    -fx-text-fill: #8B949E;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.tabla-simbolos .table-row-cell {
+    -fx-background-color: #0D1117;
+    -fx-border-color: transparent transparent #21262D transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.tabla-simbolos .table-row-cell:odd {
+    -fx-background-color: #161B22;
+}
+
+.tabla-simbolos .table-row-cell:hover {
+    -fx-background-color: #1F2937;
+}
+
+.tabla-simbolos .table-row-cell:selected {
+    -fx-background-color: #1D3557;
+}
+
+.tabla-simbolos .table-row-cell .text {
+    -fx-fill: #E6EDF3;
+    -fx-font-size: 12px;
+    -fx-font-family: "JetBrains Mono", "Courier New", monospace;
+}
+
+.tabla-simbolos .table-cell {
+    -fx-padding: 5px 10px;
+    -fx-border-color: transparent #21262D transparent transparent;
+}
+
+.tabla-simbolos .placeholder .label {
+    -fx-text-fill: #4B5563;
+    -fx-font-style: italic;
+}
+
+.tabla-simbolos .scroll-bar .track {
+    -fx-background-color: #161B22;
+}
+
+.tabla-simbolos .scroll-bar .thumb {
+    -fx-background-color: #30363D;
+}
+
+/* ── Área de errores ─────────────────────────────────────────── */
+.area-errores {
+    -fx-background-color: #0A0A0A;
+    -fx-text-fill: #F85149;
+    -fx-font-family: "JetBrains Mono", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-control-inner-background: #0A0A0A;
+    -fx-prompt-text-fill: #4B5563;
+    -fx-padding: 8px 12px;
+}
+
+.area-errores .content {
+    -fx-background-color: #0A0A0A;
+}
+
+.area-errores:focused {
+    -fx-border-color: transparent;
+    -fx-effect: none;
+}
+
+.area-errores .scroll-bar .track {
+    -fx-background-color: #161B22;
+}
+
+.area-errores .scroll-bar .thumb {
+    -fx-background-color: #30363D;
+}
+
+/* ── Barra de estado ─────────────────────────────────────────── */
+.status-bar {
+    -fx-background-color: #238636;
+    -fx-padding: 3px 12px;
+}
+
+.status-brand {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.status-sep {
+    -fx-text-fill: rgba(255,255,255,0.4);
+}
+
+.status-label {
+    -fx-text-fill: rgba(255,255,255,0.85);
+    -fx-font-size: 11px;
+}
+
+/* ── Separator ───────────────────────────────────────────────── */
+.separator {
+    -fx-background-color: #30363D;
+}
+
+/* ── ScrollPane genérico ─────────────────────────────────────── */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────── */
+.tooltip {
+    -fx-background-color: #21262D;
+    -fx-text-fill: #E6EDF3;
+    -fx-font-size: 12px;
+    -fx-border-color: #30363D;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+/* ── Alert / Dialog ──────────────────────────────────────────── */
+.dialog-pane {
+    -fx-background-color: #161B22;
+    -fx-border-color: #30363D;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #21262D;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #E6EDF3;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .content.label {
+    -fx-text-fill: #8B949E;
+    -fx-font-size: 13px;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-color: #21262D;
+    -fx-text-fill: #E6EDF3;
+    -fx-border-color: #30363D;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 16px;
+    -fx-cursor: hand;
+}
+
+.dialog-pane .button-bar .button:hover {
+    -fx-background-color: #58A6FF;
+    -fx-text-fill: #0D1117;
+    -fx-border-color: #58A6FF;
+}

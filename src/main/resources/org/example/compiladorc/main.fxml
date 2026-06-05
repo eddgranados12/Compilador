@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.compiladorc.MainController">
+
+    <top>
+        <VBox>
+            <MenuBar styleClass="menu-bar">
+                <Menu text="📁 Archivo" styleClass="menu">
+                    <MenuItem text="Nuevo"              onAction="#accionNuevo"          accelerator="Ctrl+N"/>
+                    <MenuItem text="Cargar archivo..."  onAction="#accionCargarArchivo"  accelerator="Ctrl+O"/>
+                    <MenuItem text="Guardar..."         onAction="#accionGuardarArchivo" accelerator="Ctrl+S"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Salir"              onAction="#accionSalir"          accelerator="Ctrl+Q"/>
+                </Menu>
+                <Menu text="⚙ Compilar" styleClass="menu">
+                    <MenuItem text="▶  Compilar"        onAction="#accionCompilar"       accelerator="F5"/>
+                </Menu>
+                <Menu text="❓ Ayuda" styleClass="menu">
+                    <MenuItem text="Acerca de..."       onAction="#accionAcercaDe"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox styleClass="toolbar" spacing="8" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="6" right="12" bottom="6" left="12"/>
+                </padding>
+                <Button text="📂 Abrir"    onAction="#accionCargarArchivo"  styleClass="btn-toolbar"/>
+                <Button text="💾 Guardar"  onAction="#accionGuardarArchivo" styleClass="btn-toolbar"/>
+                <Button text="🗑 Nuevo"    onAction="#accionNuevo"          styleClass="btn-toolbar"/>
+                <Separator orientation="VERTICAL"/>
+                <Button text="▶ Compilar"  onAction="#accionCompilar"       styleClass="btn-compilar"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="contadorTokens"  text="Tokens: 0"  styleClass="badge-info"/>
+                <Label fx:id="contadorErrores" text="Errores: 0" styleClass="badge-error"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.55" styleClass="main-split">
+
+            <!-- Panel izquierdo: Editor con resaltado -->
+            <VBox styleClass="panel-editor">
+                <Label text="// EDITOR DE CÓDIGO — NovLang" styleClass="panel-title"/>
+
+                <StackPane fx:id="editorStack" VBox.vgrow="ALWAYS">
+
+                    <!-- Capa 1 (fondo): texto coloreado -->
+                    <ScrollPane fx:id="scrollResaltado"
+                                fitToWidth="true"
+                                hbarPolicy="AS_NEEDED"
+                                vbarPolicy="AS_NEEDED"
+                                style="-fx-background-color: #0D1117; -fx-background: #0D1117;">
+                        <TextFlow fx:id="editorResaltado"
+                                  style="-fx-background-color: #0D1117; -fx-padding: 12px;"
+                                  prefWidth="600"/>
+                    </ScrollPane>
+
+                    <!-- Capa 2 (frente): TextArea editable, transparente -->
+                    <TextArea fx:id="editorCodigo"
+                              styleClass="editor-textarea"
+                              wrapText="false"
+                              promptText="// Escribe tu código NovLang aquí...&#10;// Ejemplo:&#10;// entero x = 10;&#10;// si (x > 5) {&#10;//     mostrar(x);&#10;// }"/>
+                </StackPane>
+            </VBox>
+
+            <!-- Panel derecho: Tabla y errores -->
+            <SplitPane orientation="VERTICAL" dividerPositions="0.60" styleClass="right-split">
+
+                <!-- Tabla de símbolos con columnas HASH -->
+                <VBox styleClass="panel-tabla">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="📊 TABLA DE SÍMBOLOS  (Hash: Polynomial Rolling, p=31, m=251)"
+                               styleClass="panel-title"/>
+                    </HBox>
+                    <TableView fx:id="tablaSimbolosView" VBox.vgrow="ALWAYS" styleClass="tabla-simbolos">
+                        <columns>
+                            <TableColumn fx:id="colLexema"   text="Lexema"     prefWidth="160"/>
+                            <TableColumn fx:id="colTipo"     text="Tipo"       prefWidth="130"/>
+                            <TableColumn fx:id="colLinea"    text="Línea"      prefWidth="55"/>
+                            <TableColumn fx:id="colColumna"  text="Col"        prefWidth="50"/>
+                            <TableColumn fx:id="colHash"     text="Slot Hash"  prefWidth="75"/>
+                            <TableColumn fx:id="colColision" text="Colisión"   prefWidth="90"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </VBox>
+
+                <!-- Panel de errores / consola -->
+                <VBox styleClass="panel-errores">
+                    <Label text="⚠ CONSOLA  (Errores léxicos · Errores sintácticos · Info HASH)"
+                           styleClass="panel-title panel-title-error"/>
+                    <TextArea fx:id="areaErrores"
+                              VBox.vgrow="ALWAYS"
+                              styleClass="area-errores"
+                              editable="false"
+                              wrapText="true"
+                              promptText="Los errores y el reporte HASH aparecerán aquí..."/>
+                </VBox>
+
+            </SplitPane>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" spacing="16" alignment="CENTER_LEFT">
+            <padding>
+                <Insets left="12" right="12" top="4" bottom="4"/>
+            </padding>
+            <Label text="⬡ NovLang IDE" styleClass="status-brand"/>
+            <Label text="|" styleClass="status-sep"/>
+            <Label fx:id="statusBar" text="Listo" styleClass="status-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="UTF-8" styleClass="status-label"/>
+            <Label text="NovLang v2.0" styleClass="status-label"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
